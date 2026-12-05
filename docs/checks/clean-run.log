@@ -1,0 +1,52 @@
+﻿== step 1: create a throwaway virtual environment (Python 3.11)
+exit code: 0
+== step 2: install pinned dependencies from requirements.txt
+exit code: 0
+== step 3: dependency consistency check
+No broken requirements found.
+exit code: 0
+== step 4: delete the local database and rebuild it through alembic
+removed calibration.db
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, initial calibration weight version schema
+exit code: 0
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+0001_initial (head)
+exit code: 0
+== step 5: seed the fictional demo tenant
+seeded org=org-demo site=site-east
+calibration run: run_no=12 id=3c894eca-4b81-4c19-8539-479cc90e8aa1
+directory users created this run: 6
+member managers available: 3
+exit code: 0
+== step 6: run the seed a second time to prove idempotency
+seeded org=org-demo site=site-east
+calibration run: run_no=12 id=3c894eca-4b81-4c19-8539-479cc90e8aa1
+directory users created this run: 0
+member managers available: 3
+exit code: 0
+== step 7: drop every table through the downgrade path
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0001_initial -> , initial calibration weight version schema
+exit code: 0
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+exit code: 0
+== step 8: upgrade again from an empty database and reseed
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, initial calibration weight version schema
+exit code: 0
+seeded org=org-demo site=site-east
+calibration run: run_no=12 id=e11e8d2d-8e03-44c7-897b-91cc79d31d57
+directory users created this run: 6
+member managers available: 3
+exit code: 0
+== step 9: full test suite on the rebuilt database
+...............................................................          [100%]
+63 passed in 19.92s
+exit code: 0
+== clean run finished

@@ -1,0 +1,21 @@
+﻿== AC1: shadow window is enforced on submit ==
+create -> 201 version_no=1
+[PASS] AC1 submit at day 13 is rejected :: status=409 code=shadow_window_not_met days_elapsed=13.0 days_required=14
+[PASS] AC1 submit at day 14 succeeds :: status=200 version_status=submitted
+== AC2: submitter cannot approve the same version ==
+[PASS] AC2 self approval is forbidden :: status=403 code=self_approval_forbidden submitter_id=user-ops-01
+[PASS] AC2 a different approver succeeds :: status=200 approver_id=user-ops-02
+[PASS] activate version 1 :: status=200 effective_at=2026-12-02T09:00:02Z
+== AC3: rollback restores the previous weights and triggers recalc ==
+[PASS] version 2 is active before rollback :: active version_no=2
+[PASS] AC3 get_active_weights returns the previous version weights :: status=201 active_version_no=3 previous_version_no=1 health={'activity': 22, 'contribution': 21, 'compliance': 20, 'growth': 22, 'collaboration': 15}
+[PASS] AC3 rollback record points at the rolled back version :: rollback_of=e020511f-71d9-4f85-926c-e991f664a120 new_version_no=3
+[PASS] AC3 rollback takes effect within one minute :: effective_at=2026-12-17T09:00:04Z requested_at=2026-12-17T09:00:04+00:00
+[PASS] AC3 daily recalculation is queued for today :: jobs_total=3 reasons=['weight_version.activate', 'weight_version.rollback', 'weight_version.activate'] rollback_job_date=2026-12-17
+== AC4: activation and rollback each write one audit entry ==
+[PASS] AC4 activation writes exactly one audit entry :: entries=1 actor_id=user-ops-02 source=s2-audit-mock
+[PASS] AC4 rollback writes exactly one audit entry :: entries=1 payload={'version_no': 3, 'rollback_of': 'e020511f-71d9-4f85-926c-e991f664a120', 'rollback_of_version_no': 2, 'restored_from': '98688590-1c20-424e-96cd-f9887d26bfb4', 'restored_from_version_no': 1, 'to_status': 'active', 'effective_at': '2026-12-17T09:00:04+00:00', 'weights_digest': 'db2b4926a60f'}
+[PASS] member managers are notified on rollback :: recipients=['user-mm-01', 'user-mm-02', 'user-mm-03']
+
+RESULT: all acceptance checks passed (AC1, AC2, AC3, AC4)
+exit code: 0
