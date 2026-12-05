@@ -1,0 +1,11 @@
+selfcheck 1 submit at day 13 -> 409 shadow_window_not_met
+selfcheck 2 self approve -> 403 self_approval_forbidden
+selfcheck 3 activate with future effective_at -> 200 scheduled
+selfcheck 4 apply_due_activations promoted -> 1
+selfcheck 5 rollback -> 201 active rollback_of=True
+selfcheck 6 active weights restored -> True True
+selfcheck 7 v1 audit actions -> ['weight_version.create', 'weight_version.start_shadow', 'weight_version.submit']
+selfcheck 8 rollback audit entries -> ['weight_version.rollback']
+selfcheck 9 recalc job reasons -> ['weight_version.activate', 'weight_version.rollback']
+SELFCHECK: all deterministic checks passed
+exit code: 0

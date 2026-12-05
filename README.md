@@ -128,6 +128,7 @@ rollback: active -> retired，同时新建一条 active 记录，rollback_of 指
 | `pytest.log` | 69 | 干净 venv 全量 pytest，63 passed，31.52s |
 | `clean-run.log` | 52 | 建 venv、装依赖、删库、迁移、种子幂等、降级重建、再跑测试（63 passed，19.92s） |
 | `migration.log` | 27 | alembic heads / upgrade / current / downgrade / upgrade |
+| `selfcheck-output.log` | 11 | `python docs/checks/selfcheck.py` 的确定性离线自检输出：13 天/14 天两处 submit、自审 403、scheduled 与 apply_due_activations 推进、rollback 后权重与审计、重算任务副作用，末行 all deterministic checks passed |
 | `ac-evidence.log` | 21 | AC1-AC4 端到端请求与响应 |
 
 `ac-evidence.log` 由 `python scripts/ac_evidence.py` 生成，逐条打印状态码与关键字段，末尾输出 `RESULT: all acceptance checks passed (AC1, AC2, AC3, AC4)`，退出码 0。
